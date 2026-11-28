@@ -50,6 +50,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: clip;
     }
     h1, h2, h3, h4 { font-family: var(--font-display); }
     a { color: var(--primary); text-decoration: none; }
@@ -76,6 +77,7 @@
       display: flex;
       align-items: center;
       gap: 11px;
+      flex-shrink: 0;
       text-decoration: none;
     }
     .brand:hover { text-decoration: none; }
@@ -100,12 +102,42 @@
     }
     .nav-links {
       display: flex;
+      align-items: center;
       gap: 22px;
       font-size: 14px;
       font-weight: 600;
     }
-    .nav-links a { color: var(--muted); }
+    .nav-links a {
+      color: var(--muted);
+      white-space: nowrap;
+    }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 560px) {
+      .nav-inner {
+        padding: 11px 14px;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-logo {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+      }
+      .brand-wordmark {
+        font-size: 18px;
+      }
+      .nav-links {
+        gap: 12px;
+        font-size: 13px;
+      }
+      .nav-links a {
+        padding: 4px 2px;
+      }
+    }
 
     .container {
       max-width: 1080px;
@@ -237,7 +269,7 @@
 
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
       gap: 20px;
       margin-bottom: 56px;
     }
@@ -326,7 +358,7 @@
       padding: 28px;
       margin-bottom: 48px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 24px;
     }
     .about-brand {
@@ -545,59 +577,75 @@
         status: "Ready for Play Store",
         playStoreUrl: "",
         description:
-          "Shrink, resize, crop, scan documents, blur/redact sensitive details, stamp text or signature/logo watermarks, build 4×6 & A4 passport print sheets, and convert JPEG, PNG, WEBP & PDFs — 100% locally on your device.",
-        tags: [
-          "Target KB",
-          "Doc Scan",
-          "Privacy Redact",
-          "Passport Sheet",
-          "Signature Stamp",
-          "Image to PDF",
-          "Offline"
-        ],
+          "Shrink, resize, crop, scan documents, blur/redact private details, stamp signatures or logos, build 300 DPI passport print sheets, and convert JPEG, PNG, WEBP, PDF & ZIP files — 100% locally on your device.",
+        tags: ["Target KB", "Doc Scan", "Redact Blur", "Passport Sheet", "Signature Stamp", "Image to PDF", "Offline"],
         effectiveDate: "November 28, 2026",
         privacySections: [
           {
             title: "1. Overview & 100% On-Device Image Processing",
-            body: "KBForge (com.tekkaro.kbforge) by Tekkaro decodes, crops, rotates, applies scan/tone filters, blurs or redacts sensitive areas, stamps text or signature/logo watermarks, arranges passport print sheets, resizes, compresses, and converts JPEG, PNG, WEBP, PDF, and ZIP files exclusively in your device's local memory and private cache. Your photos are never transmitted or uploaded to any remote server."
+            body: "KBForge (com.tekkaro.kbforge) by Tekkaro decodes, crops, rotates, applies scan/tone filters, blurs/redacts sensitive areas, stamps text or signature/logo watermarks, arranges passport print sheets, resizes, compresses, and converts JPEG, PNG, WEBP, PDF, and ZIP files exclusively in your device's local memory and private app cache. Your photos are never transmitted or uploaded to any remote server, and we do not operate user accounts or cloud photo storage."
           },
           {
-            title: "2. Local Preferences & Zero Personal Identity Collection",
-            body: "KBForge does not collect, sell, or store personal identity information such as your name, email address, phone number, or contacts. Only non-personal local preferences (light/dark theme selection, saved custom dimension/KB presets, and daily ad-cap counters) are saved locally via Android DataStore."
+            title: "2. Information We Do Not Collect & Local Preferences",
+            body: "KBForge does not collect, sell, or store personal identity information such as your name, email address, phone number, or contacts. Only non-personal local preferences (light/dark theme selection, saved dimension/KB presets, and daily ad-cap counters to prevent excessive ads) are saved on your device using Android DataStore."
           },
           {
             title: "3. Google AdMob & Advertising Data",
-            body: "Free utility features are supported by Google AdMob banner, post-export interstitial, and optional rewarded ads. Google Mobile Ads SDK may collect Advertising ID, IP address, coarse location inferred from IP, ad interaction events, and technical diagnostics under Google's Privacy Policy and regional consent choices managed via Google's User Messaging Platform (UMP)."
+            body: "Free utility features in KBForge are supported by Google AdMob banner, post-export interstitial, and optional rewarded ads. When ads are loaded or shown, Google Mobile Ads SDK may automatically collect your device Advertising ID, IP address, coarse location inferred from IP, ad interaction events, and technical diagnostics in accordance with Google's Privacy Policy and regional consent choices managed via Google's User Messaging Platform (UMP)."
           },
           {
-            title: "4. Minimal Permissions, Photo Picker & Share Intake",
-            body: "KBForge does not request broad storage permissions (READ_EXTERNAL_STORAGE or READ_MEDIA_IMAGES). Images are imported only when you choose them via the zero-permission Android Photo Picker, system file selector, or Android's Share sheet from other apps, and are saved via MediaStore, the system document saver, or Android's share sheet. INTERNET and ACCESS_NETWORK_STATE permissions are used solely for Google AdMob ads and consent forms."
+            title: "4. Minimal Permissions, Photo Selection & Share Intake",
+            body: "KBForge does not request broad storage permissions (READ_EXTERNAL_STORAGE or READ_MEDIA_IMAGES). Images are imported only when you explicitly choose them via the zero-permission Android Photo Picker, system file selector, or Android's Share sheet from other apps, and are saved where you choose via MediaStore (Pictures/KBForge or Downloads/KBForge), the system document saver, or Android's share sheet. INTERNET and ACCESS_NETWORK_STATE permissions are used solely to request and display Google AdMob ads and consent forms."
           },
           {
             title: "5. EXIF Metadata & Location Privacy",
-            body: "KBForge provides a built-in option to strip all EXIF metadata from exported JPEG files, and GPS or precise location tags are never copied into exported files."
+            body: "KBForge provides a built-in option to strip all EXIF metadata from exported JPEG files. Even when EXIF preservation is enabled, KBForge copies only basic camera settings (make, model, timestamp, focal length, exposure, aperture, ISO, and white balance) and never copies GPS or precise location tags into output files."
           },
           {
-            title: "6. Data Retention, Children's Privacy & Contact",
-            body: "Temporary input/output images, signature/logo watermark copies, passport print sheets, PDFs, and ZIP archives in private app cache can be cleared anytime by clearing the queue, removing the watermark, clearing app cache, or uninstalling KBForge. KBForge is not directed at children under 13. For privacy or Data Safety inquiries, contact Tekkaro at sadmanjabirtanim@gmail.com."
+            title: "6. Data Retention & Your Privacy Controls",
+            body: "Temporary input/output images, signature/logo watermark copies, passport sheets, PDFs, and ZIP archives stored in app-private cache can be removed at any time by clearing the queue, clearing the watermark, clearing app cache in Android Settings, or uninstalling KBForge. Where required by law (such as GDPR or US state privacy laws), you may review or update your ad consent choices inside the app or reset/delete your Advertising ID in Android system privacy settings."
+          },
+          {
+            title: "7. Children's Privacy",
+            body: "KBForge is a general-purpose utility app and is not directed to children under the age of 13 (or the applicable age of digital consent in your country). We do not knowingly collect personal data from children."
+          },
+          {
+            title: "8. Policy Updates & Contact",
+            body: "We may update this Privacy Policy from time to time to reflect app updates or legal requirements, with the current effective date shown above (November 28, 2026). For privacy questions or Play Store Data Safety inquiries, contact Tekkaro at sadmanjabirtanim@gmail.com."
           }
         ],
         termsSections: [
           {
-            title: "1. Acceptance & Permitted Use",
-            body: "By downloading, installing, or using KBForge (com.tekkaro.kbforge), you agree to use it for lawful personal or commercial image compression, resizing, document scanning, privacy redaction, watermarking, print-sheet formatting, and PDF/ZIP conversion."
+            title: "1. Acceptance of Terms",
+            body: "By downloading, installing, or using KBForge (com.tekkaro.kbforge), you agree to these Terms & Conditions. If you do not agree with any part of these terms, please discontinue using the application."
           },
           {
-            title: "2. Content Ownership",
-            body: "You retain 100% ownership and intellectual property rights to all images, signatures, logos, and documents you select, edit, or export with KBForge."
+            title: "2. License & Permitted Use",
+            body: "You are granted a limited, non-exclusive, non-transferable, revocable license to use KBForge for lawful personal or commercial image compression, resizing, scanning, watermarking, print-sheet formatting, and format conversion on compatible Android devices. You agree not to reverse engineer, decompile, redistribute the binary, or bypass advertising and security controls."
           },
           {
-            title: "3. On-Device Results, Redaction & Disclaimer",
-            body: "KBForge is provided 'AS IS' without warranties of any kind (including third-party portal upload rules, official passport photo specifications, or redaction completeness). Always verify exported files—especially redacted areas, signatures, and print dimensions—and keep backups before deleting originals."
+            title: "3. User Content & Ownership",
+            body: "You retain full ownership and intellectual property rights to all images, signatures, logos, and documents you select, edit, or export with KBForge. You are solely responsible for ensuring you have the legal right and authorization to process and distribute any materials you modify using the app."
           },
           {
-            title: "4. Advertising & Contact",
-            body: "KBForge is an ad-supported free utility with capped ads and temporary session-only rewarded feature unlocks. Developer: Tekkaro · Email: sadmanjabirtanim@gmail.com"
+            title: "4. On-Device Results, Redaction & Backup Responsibility",
+            body: "Because all compression, Target-KB auto-tuning, resizing, document scan filters, privacy blur/redaction, passport print-sheet tiling, and EXIF metadata stripping happen locally on your device, output quality and file sizes depend on your chosen settings and source image properties. Always inspect exported files—especially redacted areas, signatures, and print dimensions—and keep backups of important originals before sharing or deleting source photos."
+          },
+          {
+            title: "5. Advertising & Optional Rewarded Features",
+            body: "KBForge is offered free of charge and supported by Google AdMob ads subject to strict session and daily caps. Optional Rewarded Ads (including Save Image passes, Batch ZIP packaging, or Precision Target-KB Auto-Tune) grant temporary in-app access with no monetary value and cannot be exchanged or transferred."
+          },
+          {
+            title: "6. Intellectual Property",
+            body: "All application source code, user interface designs, graphics, and Tekkaro / KBForge branding (excluding user-selected images and third-party open-source libraries) remain the exclusive property of the developer."
+          },
+          {
+            title: "7. Disclaimer of Warranties",
+            body: "KBForge is provided on an \"AS IS\" and \"AS AVAILABLE\" basis without warranties of any kind, express or implied, including implied warranties of merchantability, fitness for a particular purpose (such as third-party portal upload rules, official passport photo regulations, or complete redaction coverage), accuracy, or uninterrupted availability."
+          },
+          {
+            title: "8. Limitation of Liability & Contact",
+            body: "To the maximum extent permitted by applicable law, Tekkaro shall not be liable for any indirect, incidental, special, consequential, or data-loss damages resulting from your use of KBForge. We may update these Terms & Conditions as needed. Questions or legal notices may be sent to: sadmanjabirtanim@gmail.com"
           }
         ]
       }
