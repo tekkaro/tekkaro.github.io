@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';"
+  />
   <title>Tekkaro — Mobile Apps &amp; Digital Studio</title>
   <meta name="description" content="Tekkaro builds fast, privacy-first Android utility and productivity applications." />
 
@@ -662,21 +667,21 @@
         status: "Ready for Play Store",
         playStoreUrl: "",
         description:
-          "Scan documents offline with automatic edge detection, 4-corner perspective deskew, Crisp B&W and High Contrast filters, multi-page PDF building, PDF merging, and size-optimized export — 100% locally on your device.",
-        tags: ["Doc Scanner", "Edge Detection", "Perspective Crop", "Crisp B&W", "Merge PDFs", "A4 & Letter", "Offline"],
-        effectiveDate: "November 28, 2026",
+          "Scan documents offline with automatic edge detection, 4-corner perspective deskew, Crisp B&W filters, handwritten signatures & watermarks, 2-in-1 ID card A4 sheets, PDF merge/split, password protection, folders, and on-device OCR — 100% locally on your device.",
+        tags: ["Doc Scanner", "Sign & Watermark", "ID Card 2-in-1", "Split & Lock PDF", "On-Device OCR", "Folders", "Offline"],
+        effectiveDate: "November 29, 2026",
         privacySections: [
           {
             title: "1. Overview & 100% On-Device Document Processing",
-            body: "QuireLeaf (com.tekkaro.quireleaf) by Tekkaro performs camera capture, Sobel edge detection, 4-corner perspective correction, document enhancement filtering (Original, Crisp B&W, High Contrast, Grayscale), 90-degree rotation, PDF generation, PDF merging, and PDF compression exclusively in your device's local memory and app-scoped private storage. Your scanned documents and PDFs are never uploaded to any remote server, and we do not operate user accounts or cloud storage."
+            body: "QuireLeaf (com.tekkaro.quireleaf) by Tekkaro performs camera capture, Sobel edge detection, 4-corner perspective correction, document enhancement filtering (Original, Crisp B&W, High Contrast, Grayscale), handwritten signature & watermark stamping, 2-in-1 ID card A4 layout, on-device OCR text extraction, PDF generation, PDF merging/splitting, and 128-bit password encryption exclusively in your device's local memory and app-scoped private storage. Your scanned documents and PDFs are never uploaded to any remote server, and we do not operate user accounts or cloud storage."
           },
           {
             title: "2. Information We Do Not Collect & Local Preferences",
-            body: "QuireLeaf does not collect, sell, or store personal identity information such as your name, email address, phone number, or contacts. Document metadata (filenames, page counts, file sizes, and timestamps) is stored locally using Android Room, and non-personal preferences (default page size, compression preset, margin preset, and filter preset) are saved on your device using Android DataStore."
+            body: "QuireLeaf does not collect, sell, or store personal identity information such as your name, email address, phone number, or contacts. Document metadata (filenames, folder tags, encryption flags, page counts, file sizes, and timestamps) is stored locally using Android Room, and non-personal preferences (default page size, folder tag, compression preset, margin preset, and saved local signatures) are saved on your device using Android DataStore."
           },
           {
-            title: "3. Google AdMob & Advertising Data",
-            body: "Free productivity features in QuireLeaf may be supported by non-intrusive Google AdMob banner ads on the library screen and frequency-capped post-export interstitial ads (never shown during active scanning, cropping, filtering, or PDF building). When ads are loaded, Google Mobile Ads SDK may automatically collect your device Advertising ID, IP address, coarse location inferred from IP, ad interaction events, and diagnostics in accordance with Google's Privacy Policy and regional consent choices managed via Google's User Messaging Platform (UMP)."
+            title: "3. Google AdMob & Rewarded Advertising Data",
+            body: "Free productivity features in QuireLeaf are supported exclusively by task-completion Google AdMob Rewarded Ads shown when downloading, exporting, splitting, or sharing finished PDF files—with zero banner ads and zero popup interstitial ads so users can scan, crop, sign, and organize documents without interruption. When ads are loaded, Google Mobile Ads SDK may automatically collect your device Advertising ID, IP address, coarse location inferred from IP, ad interaction events, and diagnostics in accordance with Google's Privacy Policy and regional consent choices managed via Google's User Messaging Platform (UMP)."
           },
           {
             title: "4. Minimal Permissions, Camera, Photo Picker & SAF",
@@ -696,7 +701,7 @@
           },
           {
             title: "8. Policy Updates & Contact",
-            body: "We may update this Privacy Policy from time to time to reflect app updates or legal requirements, with the current effective date shown above (November 28, 2026). For privacy questions or Play Store Data Safety inquiries, contact Tekkaro at sadmanjabirtanim@gmail.com."
+            body: "We may update this Privacy Policy from time to time to reflect app updates or legal requirements, with the current effective date shown above (November 29, 2026). For privacy questions or Play Store Data Safety inquiries, contact Tekkaro at sadmanjabirtanim@gmail.com."
           }
         ],
         termsSections: [
@@ -717,8 +722,8 @@
             body: "Because all edge detection, perspective deskewing, document filtering, PDF assembly, merging, and compression happen locally on your device, output legibility and file sizes depend on lighting conditions, camera focus, corner alignment, and chosen compression presets. Always review exported PDFs before submitting official paperwork or deleting original physical or digital files."
           },
           {
-            title: "5. Advertising & Uninterrupted Core Workflows",
-            body: "QuireLeaf is offered free of charge and supported by policy-compliant Google AdMob placements configured to avoid interrupting core scan-to-PDF workflows."
+            title: "5. Rewarded Advertising & Uninterrupted Core Workflows",
+            body: "QuireLeaf is offered free of charge with zero banner or interstitial interruptions during scanning, cropping, signing, and organizing. Completing a file download, split export, or share action displays a short Rewarded Ad (and falls back gracefully when offline so local work is never blocked)."
           },
           {
             title: "6. Intellectual Property",
@@ -755,17 +760,46 @@
 
     let activeCategory = "All";
 
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      }[ch]));
+    }
+
+    function safeHttpUrl(raw) {
+      if (!raw) return "";
+      try {
+        const parsed = new URL(raw, window.location.origin);
+        return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function safeAssetSrc(raw) {
+      if (!raw) return "";
+      const val = String(raw).trim();
+      return /^(\/[A-Za-z0-9._/-]+|data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+)$/.test(val)
+        ? val
+        : "";
+    }
+
     function renderIcon(app) {
-      return app.iconUrl
-        ? `<img src="${app.iconUrl}" alt="${app.name} logo" class="app-icon-img" />`
-        : `<div class="app-icon">${app.badge}</div>`;
+      const icon = safeAssetSrc(app.iconUrl);
+      return icon
+        ? `<img src="${escapeHtml(icon)}" alt="${escapeHtml(app.name)} logo" class="app-icon-img" />`
+        : `<div class="app-icon">${escapeHtml(app.badge)}</div>`;
     }
 
     function renderFilters() {
       const categories = ["All", ...new Set(TEKKARO_APPS.map(a => a.category))];
       const el = document.getElementById("category-filters");
       el.innerHTML = categories.map(cat => `
-        <button class="chip ${cat === activeCategory ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>
+        <button class="chip ${cat === activeCategory ? "active" : ""}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</button>
       `).join("");
     }
 
@@ -782,46 +816,50 @@
         ? TEKKARO_APPS
         : TEKKARO_APPS.filter(a => a.category === activeCategory);
 
-      grid.innerHTML = list.map(app => `
-        <article class="app-card" id="app-${app.id}">
+      grid.innerHTML = list.map(app => {
+        const storeUrl = safeHttpUrl(app.playStoreUrl);
+        return `
+        <article class="app-card" id="app-${escapeHtml(app.id)}">
           <div class="app-top">
             ${renderIcon(app)}
             <div>
-              <h3 class="app-title">${app.name}</h3>
-              <div class="app-sub">${app.category} · ${app.status}</div>
+              <h3 class="app-title">${escapeHtml(app.name)}</h3>
+              <div class="app-sub">${escapeHtml(app.category)} · ${escapeHtml(app.status)}</div>
             </div>
           </div>
-          <p class="app-desc">${app.description}</p>
+          <p class="app-desc">${escapeHtml(app.description)}</p>
           <div class="tags">
-            ${app.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+            ${app.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
           </div>
           <div class="app-actions">
-            ${app.playStoreUrl
-              ? `<a href="${app.playStoreUrl}" target="_blank" rel="noopener" class="btn btn-primary">Google Play</a>`
+            ${storeUrl
+              ? `<a href="${escapeHtml(storeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Google Play</a>`
               : `<span class="btn btn-outline" style="cursor:default;opacity:.75">Coming to Play Store</span>`
             }
-            <button class="btn btn-outline" onclick="openLegal('${app.id}', 'privacy')">Privacy Policy</button>
-            <button class="btn btn-outline" onclick="openLegal('${app.id}', 'terms')">Terms</button>
+            <button class="btn btn-outline" data-app-id="${escapeHtml(app.id)}" data-legal-type="privacy">Privacy Policy</button>
+            <button class="btn btn-outline" data-app-id="${escapeHtml(app.id)}" data-legal-type="terms">Terms</button>
           </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function openLegal(appId, type) {
       const app = TEKKARO_APPS.find(a => a.id === appId);
       if (!app) return;
       const sections = type === "terms" ? app.termsSections : app.privacySections;
-      const logoHtml = app.iconUrl ? `<img src="${app.iconUrl}" alt="${app.name}" />` : "";
+      const icon = safeAssetSrc(app.iconUrl);
+      const logoHtml = icon ? `<img src="${escapeHtml(icon)}" alt="${escapeHtml(app.name)}" />` : "";
       document.getElementById("modal-head-left").innerHTML = `
         ${logoHtml}
-        <h3 id="modal-title">${app.name} — ${type === "terms" ? "Terms & Conditions" : "Privacy Policy"}</h3>
+        <h3 id="modal-title">${escapeHtml(app.name)} — ${type === "terms" ? "Terms & Conditions" : "Privacy Policy"}</h3>
       `;
       document.getElementById("modal-body").innerHTML = `
-        <p><strong>Organization:</strong> Tekkaro &nbsp;·&nbsp; <strong>Package:</strong> ${app.packageId} &nbsp;·&nbsp; <strong>Effective:</strong> ${app.effectiveDate}</p>
-        ${sections.map(s => `<h4>${s.title}</h4><p>${s.body}</p>`).join("")}
+        <p><strong>Organization:</strong> Tekkaro &nbsp;·&nbsp; <strong>Package:</strong> ${escapeHtml(app.packageId)} &nbsp;·&nbsp; <strong>Effective:</strong> ${escapeHtml(app.effectiveDate)}</p>
+        ${sections.map(s => `<h4>${escapeHtml(s.title)}</h4><p>${escapeHtml(s.body)}</p>`).join("")}
       `;
       document.getElementById("legal-modal").classList.add("open");
-      history.replaceState(null, "", `#${app.id}-${type}`);
+      history.replaceState(null, "", `#${encodeURIComponent(app.id)}-${type === "terms" ? "terms" : "privacy"}`);
     }
 
     function closeModal() {
@@ -829,16 +867,26 @@
       history.replaceState(null, "", "#apps");
     }
 
+    document.getElementById("category-filters").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-category]");
+      if (btn) setCategory(btn.getAttribute("data-category"));
+    });
+
+    document.getElementById("apps-grid").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-app-id][data-legal-type]");
+      if (btn) openLegal(btn.getAttribute("data-app-id"), btn.getAttribute("data-legal-type"));
+    });
+
     document.getElementById("legal-modal").addEventListener("click", (e) => {
       if (e.target.id === "legal-modal") closeModal();
     });
 
     function checkHash() {
-      const h = window.location.hash.replace("#", "");
+      const h = decodeURIComponent(window.location.hash.replace("#", ""));
       if (h.endsWith("-privacy")) {
-        openLegal(h.replace("-privacy", ""), "privacy");
+        openLegal(h.slice(0, -"-privacy".length), "privacy");
       } else if (h.endsWith("-terms")) {
-        openLegal(h.replace("-terms", ""), "terms");
+        openLegal(h.slice(0, -"-terms".length), "terms");
       }
     }
 
