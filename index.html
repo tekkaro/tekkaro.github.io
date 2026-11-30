@@ -11,10 +11,10 @@
   <title>Tekkaro — Mobile Apps &amp; Digital Studio</title>
   <meta name="description" content="Tekkaro builds fast, privacy-first Android utility and productivity applications." />
 
-  <!-- Modern Typography: Syne (Brand), Space Grotesk (Headings), Plus Jakarta Sans (Body) -->
+  <!-- Modern Typography: Syne (Brand), Outfit (Headings), Plus Jakarta Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link id="site-favicon" rel="icon" type="image/webp" href="" />
 
   <style>
@@ -30,7 +30,7 @@
       --accent-soft: #d1fae5;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
       --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-display: "Space Grotesk", var(--font-body);
+      --font-display: "Outfit", var(--font-body);
       --font-brand: "Syne", var(--font-display);
     }
     @media (prefers-color-scheme: dark) {
@@ -124,24 +124,18 @@
         gap: 10px;
         flex-wrap: wrap;
       }
-      .brand {
-        gap: 8px;
-      }
+      .brand { gap: 8px; }
       .brand-logo {
         width: 32px;
         height: 32px;
         border-radius: 9px;
       }
-      .brand-wordmark {
-        font-size: 18px;
-      }
+      .brand-wordmark { font-size: 18px; }
       .nav-links {
         gap: 12px;
         font-size: 13px;
       }
-      .nav-links a {
-        padding: 4px 2px;
-      }
+      .nav-links a { padding: 4px 2px; }
     }
 
     .container {
@@ -155,16 +149,10 @@
       display: grid;
       gap: 18px;
     }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--accent-soft);
+    .hero-kicker {
+      margin: 0;
       color: var(--accent);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
     }
     .hero h1 {
@@ -173,8 +161,9 @@
       line-height: 1.12;
       letter-spacing: -0.03em;
       max-width: 780px;
+      text-wrap: balance;
     }
-    .hero p {
+    .hero p.hero-lead {
       margin: 0;
       color: var(--muted);
       font-size: 17px;
@@ -230,6 +219,7 @@
       font-family: var(--font-display);
       font-size: 24px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       display: block;
     }
     .stat-label {
@@ -240,7 +230,7 @@
     .section-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 14px;
       margin-bottom: 20px;
@@ -250,26 +240,37 @@
       font-size: 26px;
       letter-spacing: -0.02em;
     }
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
     .filters {
-      display: flex;
+      display: inline-flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
     }
     .chip {
       padding: 7px 14px;
-      border-radius: 999px;
+      border-radius: 8px;
       font-family: var(--font-body);
       font-size: 13px;
       font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: none;
+      background: transparent;
       color: var(--muted);
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
+    .chip:hover { color: var(--text); }
     .chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
     .apps-grid {
@@ -330,22 +331,17 @@
       color: var(--muted);
       font-size: 14.5px;
     }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .tag {
-      font-size: 12px;
+    .app-features {
+      margin: 0;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: var(--surface-2);
       color: var(--text);
+      opacity: 0.85;
+      line-height: 1.6;
     }
     .app-actions {
       margin-top: auto;
-      padding-top: 8px;
+      padding-top: 10px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -355,6 +351,116 @@
       padding: 8px 12px;
       font-size: 13px;
       border-radius: 10px;
+    }
+
+    /* Social Channels Section */
+    .social-section {
+      margin-bottom: 56px;
+    }
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .social-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 540px) {
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .social-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .social-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+    .social-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .social-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .social-icon-box.fb { background: rgba(24, 119, 242, 0.12); color: #1877f2; }
+    .social-icon-box.ig { background: rgba(228, 64, 95, 0.12); color: #e4405f; }
+    .social-icon-box.tg { background: rgba(34, 158, 217, 0.12); color: #229ed9; }
+    .social-icon-box.th { background: rgba(15, 23, 42, 0.08); color: #0f172a; }
+    @media (prefers-color-scheme: dark) {
+      .social-icon-box.th { background: rgba(255, 255, 255, 0.1); color: #f8fafc; }
+    }
+    .social-ext {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .social-card:hover .social-ext {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .social-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .social-handle {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .social-desc {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .social-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .social-arrow {
+      color: var(--muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .social-card:hover .social-arrow {
+      transform: translateX(3px);
+      color: var(--primary);
     }
 
     .about-box {
@@ -391,7 +497,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
     .footer-brand {
       display: flex;
@@ -403,6 +509,31 @@
       height: 24px;
       border-radius: 6px;
       object-fit: cover;
+    }
+    .footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-social-link {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .footer-social-link:hover {
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
     }
 
     .modal-backdrop {
@@ -476,6 +607,7 @@
       </a>
       <div class="nav-links">
         <a href="#apps">Apps</a>
+        <a href="#channels">Socials</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
@@ -484,21 +616,21 @@
 
   <main class="container">
     <section class="hero">
-      <span class="pill">Tekkaro App Studio · Android &amp; Utility Software</span>
+      <p class="hero-kicker">Tekkaro App Studio · Android &amp; Utility Software</p>
       <h1>Fast, Privacy-First Apps Built for Everyday Productivity.</h1>
-      <p>
+      <p class="hero-lead">
         Tekkaro creates lightweight, reliable Android tools designed to work offline on your device without
         unnecessary data collection or bloated interfaces.
       </p>
       <div class="hero-actions">
         <a href="#apps" class="btn btn-primary">Explore Our Apps</a>
-        <a href="mailto:sadmanjabirtanim@gmail.com" class="btn btn-outline">Contact Tekkaro</a>
+        <a href="#channels" class="btn btn-outline">Follow Tekkaro</a>
       </div>
     </section>
 
     <section class="stats">
       <div class="stat-card">
-        <span class="stat-num" id="stat-app-count">1</span>
+        <span class="stat-num" id="stat-app-count">2</span>
         <span class="stat-label">Published &amp; Active Apps</span>
       </div>
       <div class="stat-card">
@@ -513,10 +645,24 @@
 
     <section id="apps">
       <div class="section-head">
-        <h2>Our Applications</h2>
+        <div>
+          <h2>Our Applications</h2>
+          <p class="section-sub">Built with minimal permissions and zero cloud uploads.</p>
+        </div>
         <div class="filters" id="category-filters"></div>
       </div>
       <div class="apps-grid" id="apps-grid"></div>
+    </section>
+
+    <!-- Social Channels Section -->
+    <section id="channels" class="social-section">
+      <div class="section-head">
+        <div>
+          <h2>Connect with Tekkaro</h2>
+          <p class="section-sub">Follow our official channels for new releases, feature previews, and community updates.</p>
+        </div>
+      </div>
+      <div class="social-grid" id="social-grid"></div>
     </section>
 
     <section id="about" class="about-box">
@@ -545,7 +691,10 @@
         <img id="footer-brand-logo" src="" alt="Tekkaro" />
         <span>&copy; 2026 <strong style="font-family:var(--font-brand)">Tekkaro</strong>. All rights reserved.</span>
       </span>
-      <span>Contact: <a href="mailto:sadmanjabirtanim@gmail.com">sadmanjabirtanim@gmail.com</a></span>
+      <div class="footer-right">
+        <div class="footer-socials" id="footer-socials"></div>
+        <span>Contact: <a href="mailto:sadmanjabirtanim@gmail.com">sadmanjabirtanim@gmail.com</a></span>
+      </div>
     </footer>
   </main>
 
@@ -573,6 +722,49 @@
     document.getElementById("nav-brand-logo").src = TEKKARO_LOGO;
     document.getElementById("about-brand-logo").src = TEKKARO_LOGO;
     document.getElementById("footer-brand-logo").src = TEKKARO_LOGO;
+
+    const SOCIAL_LINKS = [
+      {
+        id: "facebook",
+        name: "Facebook",
+        handle: "Tekkaro Official Page",
+        url: "https://www.facebook.com/share/1EJUKmNyn4/",
+        description: "App announcements, feature highlights, and community updates.",
+        actionLabel: "Visit Page",
+        cls: "fb",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.52l.38-3H13.5V8.58c0-.87.24-1.46 1.49-1.46h1.59V4.44c-.28-.04-1.22-.12-2.32-.12-2.3 0-3.87 1.4-3.87 3.98v2.22H7.8v3h2.59V21h3.11Z"/></svg>`
+      },
+      {
+        id: "instagram",
+        name: "Instagram",
+        handle: "@tekkaroofficial",
+        url: "https://www.instagram.com/tekkaroofficial?dmpr=MWZiNHNiZnR6YmR2Ng==",
+        description: "Visual UI previews, app workflows, and studio design snapshots.",
+        actionLabel: "Follow",
+        cls: "ig",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>`
+      },
+      {
+        id: "telegram",
+        name: "Telegram",
+        handle: "@tekkaroofficial",
+        url: "https://t.me/tekkaroofficial",
+        description: "Direct release alerts, changelogs, and user feedback channel.",
+        actionLabel: "Join Channel",
+        cls: "tg",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434Z"/></svg>`
+      },
+      {
+        id: "threads",
+        name: "Threads",
+        handle: "@tekkaroofficial",
+        url: "https://www.threads.com/@tekkaroofficial",
+        description: "Short dev logs, Android tips, and upcoming tool previews.",
+        actionLabel: "Follow",
+        cls: "th",
+        svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.86 11.24c-.1-.05-.2-.09-.3-.13-.18-3.28-1.97-5.16-4.97-5.18h-.04c-1.8 0-3.3.77-4.22 2.16l1.73 1.19c.72-1.09 1.85-1.32 2.68-1.32h.03c.99.01 1.74.3 2.23.86.35.41.59.96.7 1.66-.89-.15-1.85-.2-2.88-.14-2.88.17-4.73 1.85-4.6 4.19.06 1.19.65 2.21 1.66 2.88.85.56 1.94.84 3.08.78 1.5-.08 2.68-.66 3.5-1.71.63-.8 1.02-1.84 1.19-3.15.72.43 1.25 1.01 1.54 1.7.5 1.16.53 3.07-.96 4.56-1.31 1.31-2.88 1.88-5.26 1.9-2.64-.02-4.63-.86-5.93-2.51-1.22-1.54-1.85-3.77-1.87-6.62.02-2.85.65-5.08 1.87-6.62 1.3-1.65 3.29-2.49 5.93-2.51 2.66.02 4.69.87 6.02 2.52.66.81 1.15 1.83 1.48 3.03l1.97-.53c-.4-1.48-1.04-2.75-1.91-3.82C17.24 2.18 14.7 1.12 11.51 1.1h-.02C8.31 1.12 5.81 2.19 4.06 4.4 2.51 6.36 1.71 9.05 1.69 12.4v.02c.02 3.35.82 6.04 2.37 8 1.75 2.21 4.25 3.28 7.43 3.3h.02c2.92-.02 4.97-.79 6.66-2.48 2.24-2.24 2.17-5.04 1.43-6.75-.52-1.21-1.52-2.19-2.74-2.75Zm-4.01 4.86c-1.26.07-2.58-.49-2.64-1.69-.05-.89.63-1.88 2.68-2 .24-.01.47-.02.7-.02.75 0 1.46.07 2.1.21-.24 2.98-1.63 3.43-2.84 3.5Z"/></svg>`
+      }
+    ];
 
     const TEKKARO_APPS = [
       {
@@ -739,23 +931,6 @@
           }
         ]
       }
-      /* ভবিষ্যতে নতুন অ্যাপ যুক্ত করতে নিচের মতো অবজেক্ট যোগ করুন:
-      ,{
-        id: "myapp2",
-        badge: "APP",
-        iconUrl: "assets/myapp2_logo.png",
-        name: "My Next App",
-        packageId: "com.tekkaro.myapp2",
-        category: "Productivity",
-        status: "In Development",
-        playStoreUrl: "",
-        description: "App description here.",
-        tags: ["Fast", "Offline"],
-        effectiveDate: "December 1, 2026",
-        privacySections: [{ title: "1. Privacy", body: "Privacy policy details." }],
-        termsSections: [{ title: "1. Terms", body: "Contact: sadmanjabirtanim@gmail.com" }]
-      }
-      */
     ];
 
     let activeCategory = "All";
@@ -828,9 +1003,7 @@
             </div>
           </div>
           <p class="app-desc">${escapeHtml(app.description)}</p>
-          <div class="tags">
-            ${app.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
-          </div>
+          <p class="app-features">${app.tags.map(t => escapeHtml(t)).join(" · ")}</p>
           <div class="app-actions">
             ${storeUrl
               ? `<a href="${escapeHtml(storeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Google Play</a>`
@@ -842,6 +1015,45 @@
         </article>
       `;
       }).join("");
+    }
+
+    function renderSocials() {
+      const arrowSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
+
+      document.getElementById("social-grid").innerHTML = SOCIAL_LINKS.map(item => `
+        <a
+          href="${escapeHtml(safeHttpUrl(item.url))}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-card"
+          aria-label="${escapeHtml(item.name)} — ${escapeHtml(item.handle)}"
+        >
+          <div>
+            <div class="social-card-top">
+              <div class="social-icon-box ${escapeHtml(item.cls)}">${item.svg}</div>
+              <span class="social-ext">${arrowSvg}</span>
+            </div>
+            <h3 class="social-title">${escapeHtml(item.name)}</h3>
+            <p class="social-handle">${escapeHtml(item.handle)}</p>
+            <p class="social-desc">${escapeHtml(item.description)}</p>
+          </div>
+          <div class="social-footer">
+            <span>${escapeHtml(item.actionLabel)}</span>
+            <span class="social-arrow">→</span>
+          </div>
+        </a>
+      `).join("");
+
+      document.getElementById("footer-socials").innerHTML = SOCIAL_LINKS.map(item => `
+        <a
+          href="${escapeHtml(safeHttpUrl(item.url))}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-social-link"
+          aria-label="${escapeHtml(item.name)}"
+          title="${escapeHtml(item.name)}"
+        >${item.svg}</a>
+      `).join("");
     }
 
     function openLegal(appId, type) {
@@ -881,6 +1093,12 @@
       if (e.target.id === "legal-modal") closeModal();
     });
 
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.getElementById("legal-modal").classList.contains("open")) {
+        closeModal();
+      }
+    });
+
     function checkHash() {
       const h = decodeURIComponent(window.location.hash.replace("#", ""));
       if (h.endsWith("-privacy")) {
@@ -892,6 +1110,7 @@
 
     renderFilters();
     renderApps();
+    renderSocials();
     checkHash();
   </script>
 </body>
